@@ -2,95 +2,62 @@
 
 ![How to build a Chat Web App](banner.jpg)
 
-This is an educational repo designed for the webinar series from Code Mentoring.
-As the weeks progress, the repo will be updated with new content and provide "checkpoints"
-for people to follow along with.
+## Purpose
+This repository serves as the codebase for the "How to Build a Chat Web App" webinar series by Code Mentoring. It is designed as an educational project to teach full-stack web development using TypeScript, React, Node.js (Express), and SQLite.
 
+As the webinar series progresses, this repository will evolve from a skeleton structure into a fully functional chat application, providing checkpoints for learners to follow along.
 
-## Webinar
-The webinars will be recorded, so for those who miss them or are in another timezone, video links will be provided.
-You can signup to the webinar here: https://generalassembly.zoom.us/meeting/register/u5Qqf-2opjMo7D0agyVTtUB9e7CoJ4hdZw
+## Repository Structure
+The project is organized as a monorepo using Lerna, containing two main packages:
 
+*   **`packages/api`**: The backend REST API and WebSocket server.
+    *   **Technology Stack**: Node.js, Express, WebSocket (ws), Sequelize (ORM), SQLite.
+    *   **Responsibilities**: Handles user authentication, message storage, conversation management, and real-time communication.
+*   **`packages/client`**: The frontend React application.
+    *   **Technology Stack**: React, React Router, WebSocket (native).
+    *   **Responsibilities**: Provides the user interface for logging in, viewing conversations, and sending/receiving messages.
 
-> **PLEASE NOTE**: This is **NOT** a General Assembly event, they just very kindly are providing us with their Zoom account during the Corona Virus situation.
+## Prerequisites
+Before you begin, ensure you have the following installed on your machine:
 
-
+*   [Node.js](https://nodejs.org/) (Latest LTS version recommended)
+*   [Yarn](https://classic.yarnpkg.com/en/docs/install) (Package manager)
 
 ## Setup
-Please make sure you have Node.js and Yarn installed
+Follow these steps to set up the development environment:
 
-### Installation
-1. Clone the repository to your computer
-2. Run `yarn bootstrap` to initialize the repository
+1.  **Clone the Repository**:
+    ```bash
+    git clone <repository_url>
+    cd <repository_directory>
+    ```
 
+2.  **Initialize the Project**:
+    Install dependencies and link the packages using Lerna.
+    ```bash
+    yarn bootstrap
+    ```
 
-## Getting around
-This project will use Lerna to manage the two packages in the project.
-It's written in Typescript, React and Express.js with SQLite as the database.
+## Usage
+Since this is an educational project that evolves over time, the usage depends on the current stage of the webinar.
 
-### API Project (`packages/api`)
-The API project will be a REST API with Websockets that provides the service
-for the Client React app (`packages/client`). It uses Express.js for the web api,
-Web Sockets to provide real time communication to the client, and Sequelize to
-connect to the database.
+### Development Mode
+To start working on the project, you will typically run the API and Client in development mode.
 
-### Client project (`packages/client`)
-The Client project is the web app the user will interact with. It uses React
-and WebSockets to talk to the API.
+*(Note: Specific commands to run the dev servers will be added as the `package.json` scripts are defined in future phases. For now, refer to the individual package directories.)*
 
+### Current Phase: Skeleton
+Currently, the project is in its initial skeleton phase.
+*   `packages/api/src/index.ts` contains a placeholder log.
+*   `packages/client/src/index.tsx` contains a placeholder log.
 
-## Webinar Course outline:
+Refer to `FUTURE_PLAN.md` for the roadmap of features to be implemented.
 
-### Week 1: Getting started with Node.js and our API
-- Familiarize ourselves with the technology and the base setup
-  - What is Lerna, and why do we need it?
-  - Why is Typescript used?
-- Learn the fundamentals of Express JS
-  - How do we run a web server in Node.js?
-  - What are middlewares?
-- Learn the fundamentals of connecting to a database in Node.js
-  - What is a Model?
-  - How does Sequelize work?
-  - How do we use middlewares to send a database query to the client?
-- Write our first API endpoint
+## Webinar Info
+The webinars are recorded. Video links will be provided for those who miss the live sessions.
+*   **Registration**: [General Assembly Zoom Meeting](https://generalassembly.zoom.us/meeting/register/u5Qqf-2opjMo7D0agyVTtUB9e7CoJ4hdZw)
 
-**Homework**:
-  - Write two models called `Message` and `Conversation`, and join them together
-  - Write an API endpoint in Express to show all the messages in a conversation
+> **Note**: This is **NOT** a General Assembly event; they are kindly providing their Zoom platform.
 
-
-### Week 2: Getting started with our React project
-- Familiarize ourselves with React project structure
-- Learn how to use React Router to setup pages
-- Connect to our API from React to display a conversation
-- Style some of our pages and components
-
-**Homework**:
-  - Write a `Sidebar` component to list all the conversations in the API
-    - When a user clicks on a conversation, it should update the message list
-
-
-### Week 3: Authentication on the API and Client with JWT
-- Authorization in Express and the database:
-  - How to write an authorization middleware?
-  - How do we login and check the password against the database?
-  - What is a JWT?
-  - Good security practices
-- Write a Login page in React:
-  - How do we authenticate future API requests
-- Ensure we cannot access data that we don't own
-
-**Homework**:
-  - Update all the secure API endpoints to make sure they cannot be access if you're not logged in
-  - Ensure there are no security holes if you try to read someone elses conversation 👀
-
-
-### Week 4: Make it live! Web Sockets and Deployment
-- How to setup WebSockets for Express
-- How to setup WebSockets in React
-  - Update the UI when a new message is received
-- Deploy our API on Heroku
-  - What is Heroku and how do I deploy?
-  - What are the addons?
-- Deploy our Client using Netlify:
-  - What is Netlify and how do I deploy?
+## Contributing
+This is an educational repository. Pull requests fitting the current lesson's scope are welcome, but please stick to the webinar's curriculum.

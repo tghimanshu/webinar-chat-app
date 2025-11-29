@@ -17,6 +17,14 @@ const ENV = Object.entries(DEFAULT_ENV).reduce((obj, [k, v]) => {
 const DIST = path.resolve(__dirname, 'dist');
 
 
+/**
+ * Webpack configuration generator.
+ *
+ * @param _env - The environment variables passed to the webpack command (unused).
+ * @param options - The command line options passed to webpack.
+ * @param options.mode - The build mode ('production' or 'development').
+ * @returns The Webpack configuration object.
+ */
 export default (_env: any, options: { mode: string }) => {
   const IS_PROD = options.mode === 'production';
 
